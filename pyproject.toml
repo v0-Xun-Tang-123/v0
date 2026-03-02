@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "v0c"
+version = "0.0.1"
+requires-python = ">=3.9"
+license = {text = "Proprietary"}
+dependencies = [
+    "lark>=1.1,<2",
+    "pyyaml>=6.0,<7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0,<9",
+    "pytest-cov>=4.0,<8",
+    "hypothesis>=6.0,<7",
+    "mypy>=1.0,<2",
+    "types-PyYAML>=6.0",
+    "ruff>=0.9,<1",
+    "pytest-timeout>=2.0,<3",
+]
+docs = [
+    "sphinx>=7.0,<8",
+    "myst-parser>=2.0,<4",
+    "furo>=2024.1,<2026",
+    "sphinx-copybutton>=0.5,<1",
+    "sphinx-design>=0.6,<1",
+    "sphinxcontrib-mermaid>=1.0,<2",
+]
+
+[tool.setuptools.packages.find]
+include = ["v0c*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--tb=short -m 'not holdout'"
+markers = [
+    "smoke: fast tests that run pre-commit without Docker (<1s total)",
+    "holdout: locked phase-end tests, excluded from normal runs (run with -m holdout)",
+    "unit: Layer A — stage-local unit/contract tests, no external dependencies",
+    "corpus: Layer B — corpus pipeline tests, parameterized over v0 files",
+    "lean: Layer C — Lean verification tests, requires lake build (slow)",
+    "meta: Layer D — infrastructure/process meta-tests",
+]
+
+[tool.ruff]
+target-version = "py39"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E402", "F841", "B007", "SIM110"]
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.coverage.run]
+source = ["v0c"]
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true

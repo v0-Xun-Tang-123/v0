@@ -1,0 +1,22 @@
+{
+  "name": "v0c – Python 3.12 + Lean 4",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "features": {},
+  "postCreateCommand": "pip install -e '.[dev]'",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python"
+      },
+      "extensions": [
+        "ms-python.python",
+        "charliermarsh.ruff",
+        "leanprover.lean4"
+      ]
+    }
+  },
+  "remoteUser": "root"
+}

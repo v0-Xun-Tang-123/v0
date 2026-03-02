@@ -1,0 +1,31 @@
+# v0
+
+> v0 is a small, indentation-based language by Xun Tang (Stanford Mathematics) that compiles to Lean 4. Users write formal proofs in Pythonic syntax at textbook level. Lean is the sole verifier. v0 adds no axioms and performs no proof search. The first demo targets undergraduate real analysis (Abbott, Understanding Analysis): 19 theorems from completeness through the Mean Value Theorem.
+
+v0 is a translation layer, not a new logic. Each program has one deterministic interpretation that compiles to Lean 4. A `world` declaration selects a domain library (e.g., `RA` for real analysis) that pins definitions, lemma names, and notations so users work within a curated API rather than raw Lean/Mathlib. The compiler is written in Python using Lark for parsing.
+
+Status: Phase 7 done. 19/19 canonical theorems verified end-to-end. 76 domain manifest entries, 0 yellow bridges.
+
+## Core concepts
+
+- [Language reference](/language-reference.html): Language overview, syntax reference, Lean escape hatch, design principles
+- [Tutorial](/tutorial.html): Installation, first proof, worked examples
+- [Tactic chooser](/learning-guide.html#tactic-chooser): Goal shape → v0 construct decision table
+- [Error catalog](/errors.html): Every error category with examples and fixes
+
+## Evidence
+
+- [Value evidence](/value-evidence.html): 21 verified proofs (19 theorems) shown in English, Lean 4, and v0 side-by-side
+- [For AI researchers](/for-ai-researchers.html): Compression argument, integration loop, related work, open questions
+
+## Domain libraries
+
+- [Library reference](/library-reference.html): How domain libraries work, Analysis101 API (76 entries, 19 theorems, bridge lemmas)
+
+## Compiler architecture
+
+- [Internals](/internals.html): 6-stage pipeline, module boundaries, gap reports, error handling
+
+## Learning
+
+- [Learning guide](/learning-guide.html): Structured reading order, verified examples, proof patterns by goal shape

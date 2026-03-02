@@ -1,0 +1,290 @@
+// v0 Lark Grammar
+// Phase 1: Parser + AST + Canonical Printer
+//
+// Design notes:
+//   - LALR(1) parser (O(n) vs Earley's O(n^3))
+//   - Lark Indenter for INDENT/DEDENT
+//   - Multiline expressions: wrap in () for line continuation
+//   - Keywords are reserved (can't be used as variable names)
+//   - proof_block uses simple/compound split to handle _NL before _DEDENT:
+//     Lark's indenter emits _NL BEFORE _DEDENT, so simple stmts consume
+//     their trailing _NL, and compound stmts (ending with _DEDENT) don't need one.
+
+// ─── File structure ───────────────────────────────────────────
+
+start: (_NL* file_item)* _NL*
+
+?file_item: world_decl
+          | module_decl
+          | import_decl
+          | from_import_decl
+          | theorem_decl
+          | def_decl
+
+world_decl: "world" dotted_name ("as" NAME)?
+module_decl: "module" dotted_name
+import_decl: "import" name_list
+from_import_decl: "from" dotted_name "import" name_list
+name_list: NAME ("," NAME)*
+
+// ─── Names ────────────────────────────────────────────────────
+
+dotted_name: NAME ("." NAME)*
+
+// ─── Declarations ─────────────────────────────────────────────
+
+theorem_decl: theorem_kw NAME LPAR params RPAR "->" prop ":" _NL _INDENT proof_block _DEDENT
+            | theorem_kw NAME ":" _NL _INDENT prop_block _DEDENT "proof" ":" _NL _INDENT proof_block _DEDENT
+
+theorem_kw: "theorem" -> kw_theorem
+          | "lemma" -> kw_lemma
+
+def_decl: "def" NAME LPAR params RPAR "->" type_expr ":" _NL _INDENT proof_block _DEDENT
+        | "definition" NAME LPAR params RPAR ":" type_expr ":=" expr _NL
+
+params: param ("," param)*
+      |
+param: NAME ":" param_type
+     | NAME
+
+// param_type: unified type/prop for parameter annotations.
+// Priority .2 on type-specific rules resolves reduce/reduce vs prop fallthrough.
+?param_type: param_type_atom "->" param_type  -> param_arrow
+           | param_type_atom
+
+?param_type_atom: param_set_type
+                | param_prod_type
+                | param_paren
+                | prop
+
+param_set_type.2: "Set" LSQB param_type RSQB
+param_prod_type.2: LPAR param_type "," param_type RPAR
+param_paren.2: LPAR param_type RPAR
+
+prop_block: prop _NL
+
+// ─── Types ────────────────────────────────────────────────────
+
+?type_expr: type_arrow
+type_arrow: type_atom "->" type_arrow -> arrow_type
+          | type_atom
+?type_atom: dotted_name                            -> type_name
+          | "Set" LSQB type_expr RSQB              -> set_type
+          | LPAR type_expr "," type_expr RPAR       -> prod_type
+          | LPAR type_expr RPAR
+
+// ─── Propositions ─────────────────────────────────────────────
+// Precedence (loosest to tightest): => < <=> < or < and < not < atom
+
+?prop: prop_implies
+prop_implies: prop_iff ("=>" | "implies") prop_implies -> implies
+            | prop_iff
+?prop_iff: prop_or ("<=>" | "iff") prop_iff -> iff
+         | prop_or
+prop_or: prop_and ("or" prop_and)+ -> or_prop
+       | prop_and
+prop_and: prop_not ("and" prop_not)+ -> and_prop
+        | prop_not
+prop_not: "not" prop_atom -> not_prop
+        | prop_atom
+?prop_atom: forall_prop
+          | exists_prop
+          | comparison
+          | expr
+
+forall_prop: "forall" forall_binder "," prop
+exists_prop: "exists" forall_binder "," prop
+
+// Multi-binder: forall n m: Nat, P. Single binder still works.
+forall_binder: NAME+ ":" type_expr -> typed_binder
+             | NAME                -> untyped_binder
+
+comparison: expr comp_op expr
+comp_op: "=" -> eq | "<" -> lt | "<=" -> le | ">" -> gt | ">=" -> ge
+
+// paren_prop removed — unified into paren_expr in primary_expr
+
+// ─── Expressions ──────────────────────────────────────────────
+// Precedence (loosest to tightest): + - < * / < unary - < call/field < primary
+
+?expr: add_expr
+add_expr: add_expr "+" mul_expr -> add
+        | add_expr "-" mul_expr -> sub
+        | mul_expr
+mul_expr: mul_expr "*" unary_expr -> mul
+        | mul_expr "/" unary_expr -> div
+        | unary_expr
+?unary_expr: "-" call_expr -> neg
+           | call_expr
+?call_expr: call_expr LPAR args RPAR -> call
+          | call_expr "." NAME       -> field_access
+          | primary_expr
+
+args: expr ("," expr)*
+    |
+
+?primary_expr: NUMBER                                 -> number_lit
+             | NAME                                   -> name_ref
+             | LPAR expr ":" type_expr RPAR           -> type_ascription
+             | LPAR prop RPAR                        -> paren_expr
+             | "fun" fun_params "=>" expr             -> fun_expr
+             | "lambda" NAME ":" expr                 -> lambda_expr
+             | "this"                                 -> this_ref
+
+fun_params: fun_param+
+fun_param: NAME | LPAR NAME ":" type_expr RPAR
+
+// ─── Proof block ──────────────────────────────────────────────
+// Simple stmts consume a trailing _NL. Compound stmts end with _DEDENT
+// (the _NL before _DEDENT is consumed by the inner proof_block).
+
+proof_block: proof_item+
+
+proof_item: simple_stmt _NL
+          | compound_stmt
+
+// Simple: no indented sub-block
+?simple_stmt: assume_stmt
+            | let_stmt
+            | have_by
+            | have_assign
+            | show_by
+            | show_single
+            | apply_stmt
+            | exact_stmt
+            | use_stmt
+            | constructor_stmt
+            | rewrite_stmt
+            | obtain_stmt
+            | tactic_stmt
+            | hole_stmt
+            | lean_brace_stmt
+
+// Compound: ends with _DEDENT from an indented sub-block
+?compound_stmt: have_block
+              | show_block
+              | suffices_named
+              | suffices_anon
+              | suffices_anon_bare
+              | cases_stmt
+              | by_cases_stmt
+              | induction_stmt
+              | calc_stmt
+
+// ─── Proof statements ─────────────────────────────────────────
+
+assume_stmt: ("assume" | "given") assume_binders step_label?
+
+assume_binders: assume_binder ("," assume_binder)*
+assume_binder: NAME ":" prop -> typed_assume
+             | NAME           -> bare_assume
+
+let_stmt: "let" NAME "=" expr step_label?
+
+// Have — three forms (block is compound, by/assign are simple)
+have_block: "have" NAME ":" prop ":" step_label? _NL _INDENT proof_block _DEDENT
+have_by: "have" NAME ":" prop "by" justification step_label?
+have_assign: "have" NAME ":=" expr step_label?
+
+// Show — three forms
+show_block: "show" prop ":" step_label? _NL _INDENT proof_block _DEDENT
+show_by: "show" prop "by" justification step_label?
+show_single: "show" prop step_label?
+
+// Suffices — both compound
+suffices_kw: "suffices" | "enough"
+suffices_named: suffices_kw NAME ":" prop ":" step_label? _NL _INDENT proof_block _DEDENT
+suffices_anon: suffices_kw prop ":" step_label? _NL _INDENT proof_block _DEDENT
+// LALR fix: "suffices NAME :" is shift/reduce ambiguous (named vs anon).
+// LALR shifts, picking named. This bare-NAME rule catches "suffices P :"
+// because after "suffices NAME :", lookahead _NL/@ → anon_bare, prop-start → named.
+suffices_anon_bare: suffices_kw NAME ":" step_label? _NL _INDENT proof_block _DEDENT
+
+apply_stmt: "apply" expr step_label?
+exact_stmt: "exact" expr step_label?
+use_stmt: "use" expr step_label?
+constructor_stmt: ("constructor" | "split") step_label?
+
+cases_stmt: "cases" expr "as" LPAR name_list RPAR ":" step_label? _NL _INDENT proof_block _DEDENT -> cases_destruct
+          | "cases" expr ":" step_label? _NL _INDENT case_branch+ _DEDENT                        -> cases_branch
+
+case_branch: "case" NAME ":" _NL _INDENT proof_block _DEDENT
+           | "case" NAME LPAR name_list RPAR ":" _NL _INDENT proof_block _DEDENT
+
+by_cases_kw: "by_cases" | "either"
+by_cases_stmt: by_cases_kw NAME ":" prop ":" step_label? _NL _INDENT proof_block _DEDENT "else" ":" _NL _INDENT proof_block _DEDENT -> by_cases_else
+             | by_cases_kw NAME ":" prop ":" step_label? _NL _INDENT proof_block _DEDENT -> by_cases_only
+
+induction_stmt: "induction" expr ":" step_label? _NL _INDENT case_branch+ _DEDENT
+
+rewrite_stmt: "rewrite" expr rewrite_target? step_label?
+            | "rewrite" LSQB rewrite_list RSQB rewrite_target? step_label?
+rewrite_list: expr ("," expr)*
+rewrite_target: "at" "*"                   -> rewrite_at_star
+              | "at" NAME ("," NAME)*      -> rewrite_at_names
+
+obtain_stmt: "obtain" obtain_binders "from" expr step_label?
+obtain_binders: NAME ("," NAME)*
+
+// ─── Finishing tactics (first-class, no lean {} needed) ──────
+// These are standalone simple statements that emit directly as Lean tactics.
+tactic_stmt: TACTIC_KW step_label?
+TACTIC_KW.2: "linarith" | "norm_num" | "ring" | "simp" | "norm_cast" | "push_cast" | "omega" | "positivity" | "decide" | "contradiction" | "tauto" | "trivial" | "aesop" | "exact?" | "apply?"
+
+// ─── Calc ─────────────────────────────────────────────────────
+
+calc_stmt: "calc" ":" step_label? _NL _INDENT calc_initial_line calc_step_line* _DEDENT -> calc_block
+         | "calc" expr step_label? _NL _INDENT calc_step_line+ _DEDENT                  -> calc_inline
+
+calc_initial_line: expr _NL
+calc_step_line: "_"? comp_op expr "by" justification step_label? _NL
+
+// ─── Justification (after 'by' in have/calc) ─────────────────
+
+justification: inline_step (";" inline_step)*
+inline_step: "apply" expr   -> just_apply
+           | "exact" expr   -> just_exact
+           | "rewrite" expr -> just_rewrite
+           | TACTIC_KW      -> just_tactic
+           | expr            -> just_expr
+
+// ─── Holes ────────────────────────────────────────────────────
+
+hole_stmt: "hole" NAME (":" STRING)? step_label?
+         | "gap" step_label STRING?
+
+// ─── Lean escape hatch ───────────────────────────────────────
+// Brace form: lean { raw lean code }. Content is opaque text.
+// Block form (lean: + indented body) is not yet supported.
+
+lean_brace_stmt: "lean" LEAN_BRACE_BLOCK step_label?
+
+// Balanced braces up to 2 levels of nesting.
+// Level 0: {content}  Level 1: {content {inner} content}  Level 2: {content {inner {deep} inner} content}
+// Covers struct syntax ({ x := 1 }), nested structs, and match arms.
+LEAN_BRACE_BLOCK.0: /\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}/
+
+// ─── Step labels ──────────────────────────────────────────────
+
+step_label: "@" step_id
+step_id: NAME ("." (NAME | NUMBER))*
+
+// ─── Tokens ───────────────────────────────────────────────────
+
+NAME: /[a-zA-Z_]\w*/
+NUMBER: /\d+(\.\d+)?/
+STRING: "\"" /[^"]*/ "\""
+
+LINE_COMMENT: "#" /[^\n]*/
+
+LPAR: "("
+RPAR: ")"
+LSQB: "["
+RSQB: "]"
+
+// ─── Whitespace ───────────────────────────────────────────────
+
+_NL: /(\r?\n[\t ]*)+/
+%declare _INDENT _DEDENT
+%ignore /[\t \f]+/
+%ignore LINE_COMMENT

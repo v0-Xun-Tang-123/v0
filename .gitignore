@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.mypy_cache/
+.pytest_cache/
+.hypothesis/
+.ruff_cache/
+.coverage
+.lake/
+.v0c_cache/
+docs/_build/
+*.db
+.DS_Store

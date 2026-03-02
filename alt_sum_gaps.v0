@@ -1,0 +1,19 @@
+world abbott.analysis as RA
+module MVP.T9_ALTSum
+
+theorem T9_alt_sum(u: Nat -> Real, v: Nat -> Real, a: Real, b: Real) -> RA.tends_to(u, a) => RA.tends_to(v, b) => RA.tends_to(fun n => u(n) + v(n), a + b):
+    assume hu: RA.tends_to(u, a)
+    assume hv: RA.tends_to(v, b)
+    show RA.tends_to(fun n => u(n) + v(n), a + b):
+        assume eps : Real
+        assume eps_pos : eps > 0
+        have h_half : eps / 2 > 0:
+            hole half_pos
+        have h_u := hu(eps / 2, h_half)
+        have h_v := hv(eps / 2, h_half)
+        obtain N1, hN1 from h_u
+        obtain N2, hN2 from h_v
+        use max(N1, N2)
+        assume n : Nat
+        assume hn : n >= max(N1, N2)
+        hole final_bound

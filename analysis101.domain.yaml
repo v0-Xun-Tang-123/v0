@@ -1,0 +1,614 @@
+# Analysis101 Domain Manifest
+# Maps v0 pedagogical names to Lean/Mathlib identifiers.
+# Abbott Ch1-5 vocabulary + Ch7 integration slice.
+# 72 entries total.
+
+version: 1
+mathlib_tag: "v4.27.0"
+lean_toolchain: "leanprover/lean4:v4.27.0"
+
+entries:
+
+  # ═══════════════════════════════════════════════════════════════
+  # Ch1: The Real Numbers
+  # Abbott: AoC, bounds, sup/inf, Archimedean, density, countability
+  # ═══════════════════════════════════════════════════════════════
+
+  - v0_name: "bounded_above"
+    lean_target: "BddAbove"
+    mapping: "abbrev"
+    chapter: 1
+    abbott_ref: "Def 1.3.1"
+
+  - v0_name: "bounded_below"
+    lean_target: "BddBelow"
+    mapping: "abbrev"
+    chapter: 1
+    abbott_ref: "Def 1.3.1"
+
+  - v0_name: "bounded"
+    lean_target: "Bornology.IsBounded"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.bounded_iff_isBounded"
+    chapter: 1
+    abbott_ref: "Def 1.3.1"
+    notes: "Abbott: bounded = bounded above AND bounded below. Bridge: BddAbove S ∧ BddBelow S ↔ IsBounded S"
+
+  - v0_name: "supremum"
+    lean_target: "sSup"
+    mapping: "abbrev"
+    chapter: 1
+    abbott_ref: "Def 1.3.2"
+    notes: "noncomputable; sSup : Set ℝ → ℝ"
+
+  - v0_name: "infimum"
+    lean_target: "sInf"
+    mapping: "abbrev"
+    chapter: 1
+    abbott_ref: "Def 1.3.4"
+    notes: "noncomputable; sInf : Set ℝ → ℝ"
+
+  - v0_name: "upper_bound"
+    lean_target: "upperBounds"
+    mapping: "abbrev"
+    chapter: 1
+    abbott_ref: "Def 1.3.1"
+    notes: "upperBounds returns a Set; upper_bound(x, S) checks membership"
+
+  - v0_name: "lower_bound"
+    lean_target: "lowerBounds"
+    mapping: "abbrev"
+    chapter: 1
+    abbott_ref: "Def 1.3.1"
+
+  - v0_name: "is_lub"
+    lean_target: "IsLUB"
+    mapping: "abbrev"
+    chapter: 1
+    abbott_ref: "Def 1.3.2"
+    notes: "IsLUB S a means a is least upper bound of S. Bridge: is_lub_iff unfolds to quantifiers."
+
+  - v0_name: "is_glb"
+    lean_target: "IsGLB"
+    mapping: "abbrev"
+    chapter: 1
+    abbott_ref: "Def 1.3.4"
+    notes: "IsGLB S a means a is greatest lower bound of S. Bridge: is_glb_iff unfolds to quantifiers."
+
+  - v0_name: "maximum"
+    lean_target: "IsGreatest"
+    mapping: "abbrev"
+    chapter: 1
+    abbott_ref: "Def 1.3.4"
+    notes: "IsGreatest S a means a ∈ S and a is an upper bound of S"
+
+  - v0_name: "minimum"
+    lean_target: "IsLeast"
+    mapping: "abbrev"
+    chapter: 1
+    abbott_ref: "Def 1.3.4"
+    notes: "IsLeast S a means a ∈ S and a is a lower bound of S"
+
+  - v0_name: "archimedean_nat"
+    lean_target: "exists_nat_gt"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.archimedean_nat"
+    chapter: 1
+    abbott_ref: "Thm 1.4.2"
+    notes: "∀ x : ℝ, ∃ n : ℕ, x < ↑n. Wrapper specializing Archimedean property to ℝ"
+
+  - v0_name: "bolzano_weierstrass"
+    lean_target: "IsCompact.tendsto_subseq"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.bolzano_weierstrass"
+    chapter: 2
+    abbott_ref: "Thm 2.5.5"
+    notes: "Bounded seq in [lo,hi] has convergent subseq via StrictMono φ"
+
+  - v0_name: "nested_interval"
+    lean_target: "IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.nested_interval"
+    chapter: 1
+    abbott_ref: "Thm 1.4.1"
+    notes: "Nested closed intervals [a_n,b_n] with a mono, b anti, a≤b → ∃x in all"
+
+  - v0_name: "density_rationals"
+    lean_target: "exists_rat_btwn"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.density_rationals"
+    chapter: 1
+    abbott_ref: "Thm 1.4.3"
+    notes: "∀ a b : ℝ, a < b → ∃ q : ℚ, a < ↑q ∧ ↑q < b"
+
+  - v0_name: "sup_epsilon"
+    lean_target: "IsLUB"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.sup_epsilon_iff"
+    chapter: 1
+    abbott_ref: "Lemma 1.3.8"
+    notes: "ε-characterization: s = sup A iff s upper bound and ∀ε>0, ∃a∈A, s-ε<a"
+
+  # ═══════════════════════════════════════════════════════════════
+  # Ch2: Sequences and Series
+  # Abbott: convergence, Cauchy, monotone, BW, series tests
+  # ═══════════════════════════════════════════════════════════════
+
+  - v0_name: "tends_to"
+    lean_target: "Filter.Tendsto"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.tends_to_iff_tendsto"
+    chapter: 2
+    abbott_ref: "Def 2.2.3"
+    notes: "ε-N definition bridged to Filter.Tendsto via Metric.tendsto_atTop"
+
+  - v0_name: "convergent"
+    lean_target: "Filter.Tendsto"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.convergent_iff_exists_tendsto"
+    chapter: 2
+    abbott_ref: "Def 2.2.3"
+    notes: "∃ a, tends_to u a. Property form of convergence (no named limit)"
+
+  - v0_name: "is_cauchy"
+    lean_target: "CauchySeq"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.is_cauchy_iff_cauchySeq"
+    chapter: 2
+    abbott_ref: "Def 2.6.1"
+    notes: "ε-N Cauchy bridged to CauchySeq via NormedAddCommGroup.cauchySeq_iff"
+
+  - v0_name: "bounded_sequence"
+    lean_target: "Bornology.IsBounded"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.bounded_sequence_iff"
+    chapter: 2
+    abbott_ref: "Def 2.3.1"
+    notes: "∃ M > 0, ∀ n, |u n| ≤ M. Bridges to Bornology.IsBounded (Set.range u). lean_target is the Mathlib concept; bridge wraps as bounded_sequence(u) ↔ IsBounded (Set.range u)"
+
+  - v0_name: "monotone"
+    lean_target: "Monotone"
+    mapping: "abbrev"
+    chapter: 2
+    abbott_ref: "§2.4"
+    notes: "Increasing sequence: a n ≤ a (n+1)"
+
+  - v0_name: "antitone"
+    lean_target: "Antitone"
+    mapping: "abbrev"
+    chapter: 2
+    abbott_ref: "§2.4"
+    notes: "Decreasing sequence: a (n+1) ≤ a n"
+
+  - v0_name: "summable"
+    lean_target: "Summable"
+    mapping: "abbrev"
+    chapter: 2
+    abbott_ref: "§2.4"
+    notes: "Series ∑ a_k converges (partial sums converge)"
+
+  - v0_name: "has_sum"
+    lean_target: "HasSum"
+    mapping: "abbrev"
+    chapter: 2
+    abbott_ref: "§2.4"
+    notes: "Series ∑ a_k converges to specific value s"
+
+  - v0_name: "absolute_convergence"
+    lean_target: "Summable"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.absolute_convergence_iff"
+    chapter: 2
+    abbott_ref: "§2.7"
+    notes: "∑|a_n| converges. Bridge: Summable (fun n => |a n|) implies Summable a"
+
+  - v0_name: "limit_unique"
+    lean_target: "tendsto_nhds_unique"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.limit_unique"
+    chapter: 2
+    abbott_ref: "Thm 2.2.7"
+    notes: "If tends_to u a and tends_to u b then a = b. Wrapper using tends_to"
+
+  - v0_name: "squeeze_theorem"
+    lean_target: "tendsto_of_tendsto_of_tendsto_of_le_of_le"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.squeeze_theorem"
+    chapter: 2
+    abbott_ref: "Thm 2.3.3 (Cor)"
+    notes: "If a_n ≤ b_n ≤ c_n and a_n → L and c_n → L then b_n → L"
+
+  - v0_name: "monotone_convergence_seq"
+    lean_target: "tendsto_atTop_ciSup"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.monotone_convergence_seq"
+    chapter: 2
+    abbott_ref: "Thm 2.4.2"
+    notes: "Monotone + bounded ⇒ convergent. Uses AoC via sup"
+
+  - v0_name: "cauchy_convergent"
+    lean_target: "CauchySeq.tendsto_limUnder"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.cauchy_convergent"
+    chapter: 2
+    abbott_ref: "Thm 2.6.4"
+    notes: "Cauchy Criterion: every Cauchy sequence in ℝ converges"
+
+  - v0_name: "alt_sum"
+    lean_target: "Filter.Tendsto.add"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.alt_sum"
+    chapter: 2
+    abbott_ref: "Thm 2.3.3"
+    notes: "ALT (sum): if u→a and v→b then (u+v)→(a+b)"
+
+  - v0_name: "alt_product"
+    lean_target: "Filter.Tendsto.mul"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.alt_product"
+    chapter: 2
+    abbott_ref: "Thm 2.3.3"
+    notes: "ALT (product): if u→a and v→b then (u·v)→(a·b)"
+
+  - v0_name: "order_limit"
+    lean_target: "le_of_tendsto_of_tendsto"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.order_limit"
+    chapter: 2
+    abbott_ref: "Thm 2.3.4"
+    notes: "OLT: if u→a, v→b, and u(n)≤v(n), then a≤b"
+
+  - v0_name: "comparison_test"
+    lean_target: "Summable.of_norm_bounded"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.comparison_test"
+    chapter: 2
+    abbott_ref: "Thm 2.7.4"
+    notes: "0 ≤ a_k ≤ b_k and ∑b_k converges ⇒ ∑a_k converges"
+
+  - v0_name: "geometric_series"
+    lean_target: "summable_geometric_of_abs_lt_one"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.geometric_series"
+    chapter: 2
+    abbott_ref: "Thm 2.7.5"
+    notes: "|r| < 1 ⇒ ∑ r^n converges (and = 1/(1-r))"
+
+  - v0_name: "one_over_n_tendsto_zero"
+    lean_target: "tendsto_inv_atTop_zero"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.one_over_n_tendsto_zero"
+    chapter: 2
+    abbott_ref: "Ex 2.2.4"
+    notes: "1/n → 0"
+
+  # ═══════════════════════════════════════════════════════════════
+  # Ch3: Basic Topology of ℝ
+  # Abbott: open/closed, limit points, compact, perfect, connected
+  # ═══════════════════════════════════════════════════════════════
+
+  - v0_name: "is_open"
+    lean_target: "IsOpen"
+    mapping: "abbrev"
+    chapter: 3
+    abbott_ref: "Def 3.2.2"
+    notes: "Every point is interior"
+
+  - v0_name: "is_closed"
+    lean_target: "IsClosed"
+    mapping: "abbrev"
+    chapter: 3
+    abbott_ref: "Def 3.2.7"
+    notes: "Contains all its limit points"
+
+  - v0_name: "interior"
+    lean_target: "interior"
+    mapping: "abbrev"
+    chapter: 3
+    abbott_ref: "Def 3.2.1"
+    notes: "Set of interior points. Lean impl needs _root_.interior to avoid shadowing"
+
+  - v0_name: "closure"
+    lean_target: "closure"
+    mapping: "abbrev"
+    chapter: 3
+    abbott_ref: "§3.2"
+    notes: "A ∪ {limit points of A}. Lean impl needs _root_.closure to avoid shadowing"
+
+  - v0_name: "limit_point"
+    lean_target: "AccPt"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.limit_point_iff_accPt"
+    chapter: 3
+    abbott_ref: "Def 3.2.4"
+    notes: "Abbott: every V_ε(x) meets A at point ≠ x. Lean: AccPt x (Filter.principal A)"
+
+  - v0_name: "isolated_point"
+    lean_target: "AccPt"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.isolated_point_iff"
+    chapter: 3
+    abbott_ref: "Def 3.2.6"
+    notes: "a ∈ A and a is NOT a limit point of A. Bridge via negation of AccPt"
+
+  - v0_name: "is_compact"
+    lean_target: "IsCompact"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.is_compact_iff_IsCompact"
+    chapter: 3
+    abbott_ref: "Thm 3.3.4"
+    notes: "Closed-and-bounded bridged to IsCompact via Metric.isCompact_iff_isClosed_bounded"
+
+  - v0_name: "is_connected"
+    lean_target: "IsConnected"
+    mapping: "abbrev"
+    chapter: 3
+    abbott_ref: "Def 3.4"
+    notes: "Not separable into two nonempty separated subsets"
+
+  - v0_name: "is_perfect"
+    lean_target: "Perfect"
+    mapping: "abbrev"
+    chapter: 3
+    abbott_ref: "Def 3.4.1"
+    notes: "Closed and every point is a limit point (no isolated points)"
+
+  - v0_name: "dense"
+    lean_target: "Dense"
+    mapping: "abbrev"
+    chapter: 3
+    abbott_ref: "§3.2"
+    notes: "Every point of the ambient space is a limit point of the set (or in it)"
+
+  - v0_name: "connected_iff_interval"
+    lean_target: "isPreconnected_iff_ordConnected"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.connected_iff_interval"
+    chapter: 3
+    abbott_ref: "Thm 3.4.6"
+    notes: "A ⊆ ℝ is connected iff it is an interval. Lean identifier needs verification"
+
+  # ═══════════════════════════════════════════════════════════════
+  # Ch4: Functional Limits and Continuity
+  # Abbott: ε-δ limits, continuity, sequential criteria, EVT, IVT
+  # ═══════════════════════════════════════════════════════════════
+
+  - v0_name: "continuous_at"
+    lean_target: "ContinuousAt"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.continuous_at_iff_ContinuousAt"
+    chapter: 4
+    abbott_ref: "Def 4.3.1"
+    notes: "ε-δ continuity bridged to ContinuousAt via Metric.continuousAt_iff"
+
+  - v0_name: "continuous"
+    lean_target: "Continuous"
+    mapping: "abbrev"
+    chapter: 4
+    abbott_ref: "Def 4.3.1"
+    notes: "Continuous everywhere: ∀ x, continuous_at f x"
+
+  - v0_name: "continuous_on"
+    lean_target: "ContinuousOn"
+    mapping: "abbrev"
+    chapter: 4
+    abbott_ref: "Def 4.3.1"
+    notes: "Continuous on a set S"
+
+  - v0_name: "uniform_continuous_on"
+    lean_target: "UniformContinuousOn"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.uniform_continuous_on_iff_UniformContinuousOn"
+    chapter: 4
+    abbott_ref: "Def 4.4.5"
+    notes: "ε-δ uniform continuity bridged to UniformContinuousOn via Metric.uniformContinuousOn_iff"
+
+  - v0_name: "functional_limit"
+    lean_target: "Filter.Tendsto"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.functional_limit_iff_tendsto"
+    chapter: 4
+    abbott_ref: "Def 4.2.1"
+    notes: "ε-δ functional limit: ∀ε>0, ∃δ>0, 0<|x-c|<δ → |f(x)-L|<ε. Bridges to Tendsto f (nhdsWithin c {c}ᶜ) (nhds L)"
+
+  - v0_name: "sequential_continuity"
+    lean_target: "ContinuousAt"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.sequential_continuity_iff"
+    chapter: 4
+    abbott_ref: "Thm 4.3.2"
+    notes: "f continuous at c iff x_n→c ⇒ f(x_n)→f(c). Iff between sequential and ε-δ forms"
+
+  - v0_name: "continuity_preserves_limits"
+    lean_target: "ContinuousAt.tendsto"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.continuity_preserves_limits"
+    chapter: 4
+    abbott_ref: "Thm 4.3.2"
+    notes: "If f is continuous at a and xn → a, then f(xn) → f(a)"
+
+  - v0_name: "extreme_value_theorem"
+    lean_target: "IsCompact.exists_isMinOn"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.extreme_value_theorem"
+    chapter: 4
+    abbott_ref: "Thm 4.4"
+    notes: "Continuous f on compact K attains max and min. Lean: IsCompact.exists_isMinOn + exists_isMaxOn"
+
+  - v0_name: "extreme_value_max"
+    lean_target: "IsCompact.exists_isMaxOn"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.extreme_value_max"
+    chapter: 4
+    abbott_ref: "Thm 4.4.2"
+    notes: "Continuous f on compact K attains a maximum"
+
+  - v0_name: "extreme_value_min"
+    lean_target: "IsCompact.exists_isMinOn"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.extreme_value_min"
+    chapter: 4
+    abbott_ref: "Thm 4.4.2"
+    notes: "Continuous f on compact K attains a minimum"
+
+  - v0_name: "intermediate_value_theorem"
+    lean_target: "intermediate_value_Icc"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.intermediate_value_theorem"
+    chapter: 4
+    abbott_ref: "Thm 4.5.1"
+    notes: "Continuous f on [a,b] hits every value between f(a) and f(b) (f(a) ≤ v ≤ f(b) direction)"
+
+  - v0_name: "intermediate_value_theorem_symm"
+    lean_target: "intermediate_value_Icc"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.intermediate_value_theorem_symm"
+    chapter: 4
+    abbott_ref: "Thm 4.5.1"
+    notes: "IVT symmetric direction: f(b) ≤ v ≤ f(a). Applies IVT to −f."
+
+  - v0_name: "heine_cantor"
+    lean_target: "IsCompact.uniformContinuousOn_of_continuous"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.heine_cantor"
+    chapter: 4
+    abbott_ref: "Thm 4.4"
+    notes: "Continuous on compact ⇒ uniformly continuous. Lean identifier needs verification"
+
+  - v0_name: "compact_image"
+    lean_target: "IsCompact.image"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.compact_image"
+    chapter: 4
+    abbott_ref: "Thm 4.4.1"
+    notes: "Continuous image of compact is compact"
+
+  - v0_name: "continuous_composition"
+    lean_target: "Continuous.comp"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.continuous_composition"
+    chapter: 4
+    abbott_ref: "Thm 4.3.9"
+    notes: "Composition of continuous functions is continuous"
+
+  # ═══════════════════════════════════════════════════════════════
+  # Ch5: The Derivative
+  # Abbott: derivative, differentiability, Rolle's, MVT
+  # ═══════════════════════════════════════════════════════════════
+
+  - v0_name: "has_deriv_at"
+    lean_target: "HasDerivAt"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.has_deriv_at_iff_HasDerivAt"
+    chapter: 5
+    abbott_ref: "Def 5.2.1"
+    notes: "Difference quotient bridged to HasDerivAt via hasDerivAt_iff_tendsto_slope_zero"
+
+  - v0_name: "differentiable_at"
+    lean_target: "DifferentiableAt"
+    mapping: "abbrev"
+    chapter: 5
+    abbott_ref: "Def 5.2.1"
+    notes: "∃ f', has_deriv_at f f' a. Property form (derivative exists)"
+
+  - v0_name: "differentiable_on"
+    lean_target: "DifferentiableOn"
+    mapping: "abbrev"
+    chapter: 5
+    abbott_ref: "Def 5.2.1"
+    notes: "Differentiable at every point of a set S"
+
+  - v0_name: "rolle"
+    lean_target: "exists_hasDerivAt_eq_zero"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.rolle_exists_deriv_eq_zero"
+    chapter: 5
+    abbott_ref: "Thm 5.2.8"
+    notes: "Direct wrapper around Mathlib's exists_hasDerivAt_eq_zero (HasDerivAt version)"
+
+  - v0_name: "differentiable_implies_continuous"
+    lean_target: "HasDerivAt.continuousAt"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.differentiable_implies_continuous"
+    chapter: 5
+    abbott_ref: "Thm 5.2.3"
+    notes: "If f has derivative f' at a, then f is continuous at a"
+
+  - v0_name: "mean_value_theorem"
+    lean_target: "exists_ratio_hasDerivAt_eq_ratio_slope"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.mean_value_theorem"
+    chapter: 5
+    abbott_ref: "Thm 5.2"
+    notes: "∃ c ∈ (a,b), f'(c) = (f(b)-f(a))/(b-a). Lean identifier needs verification"
+
+  - v0_name: "chain_rule"
+    lean_target: "HasDerivAt.comp"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.chain_rule"
+    chapter: 5
+    abbott_ref: "Thm 5.2.5"
+    notes: "If g'(a) and f'(g(a)) exist, then (f∘g)'(a) = f'(g(a)) · g'(a)"
+
+  - v0_name: "darboux"
+    lean_target: "exists_hasDerivWithinAt_eq_of_gt_of_lt"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.darboux"
+    chapter: 5
+    abbott_ref: "Thm 5.2.7"
+    notes: "IVP for derivatives: f'(a)<m<f'(b) direction"
+
+  - v0_name: "darboux_symm"
+    lean_target: "exists_hasDerivWithinAt_eq_of_lt_of_gt"
+    mapping: "bridge"
+    bridge_lemma: "Analysis101.darboux_symm"
+    chapter: 5
+    abbott_ref: "Thm 5.2.7"
+    notes: "IVP for derivatives symmetric direction: f'(a)>m>f'(b)"
+
+  # ═══════════════════════════════════════════════════════════════
+  # Ch7: The Riemann Integral (intervalIntegral-native slice)
+  # Darboux/partition deferred. intervalIntegral-native slice only.
+  # ═══════════════════════════════════════════════════════════════
+
+  - v0_name: "interval_integral"
+    lean_target: "intervalIntegral"
+    mapping: "abbrev"
+    chapter: 7
+    abbott_ref: "Def 7.2.1"
+    notes: "Definite integral ∫_a^b f, specialized to ℝ→ℝ with Lebesgue measure"
+
+  - v0_name: "interval_integrable"
+    lean_target: "IntervalIntegrable"
+    mapping: "abbrev"
+    chapter: 7
+    abbott_ref: "Def 7.2.1"
+    notes: "Integrability on [a,b], specialized to ℝ→ℝ with Lebesgue measure"
+
+  - v0_name: "integral_symm"
+    lean_target: "intervalIntegral.integral_symm"
+    mapping: "abbrev"
+    chapter: 7
+    abbott_ref: "Thm 7.2.3"
+    notes: "Orientation: ∫_b^a f = -∫_a^b f"
+
+  - v0_name: "ftc1_deriv_integral"
+    lean_target: "Continuous.deriv_integral"
+    mapping: "abbrev"
+    chapter: 7
+    abbott_ref: "Thm 7.5.1"
+    notes: "FTC-1: d/dx ∫_a^x f = f(x) when f continuous"
+
+  - v0_name: "ftc2_integral_eq_sub"
+    lean_target: "intervalIntegral.integral_eq_sub_of_hasDerivAt"
+    mapping: "abbrev"
+    chapter: 7
+    abbott_ref: "Thm 7.5.3"
+    notes: "FTC-2: ∫_a^b f' = f(b)-f(a), HasDerivAt version"
+
+  - v0_name: "ftc2_integral_deriv_eq_sub"
+    lean_target: "intervalIntegral.integral_deriv_eq_sub"
+    mapping: "abbrev"
+    chapter: 7
+    abbott_ref: "Thm 7.5.3"
+    notes: "FTC-2: ∫_a^b (deriv f) = f(b)-f(a), DifferentiableAt version"

@@ -1,0 +1,591 @@
+{
+  "version": 2,
+  "manifest_path": "analysis101.domain.yaml",
+  "mathlib_tag": "v4.27.0",
+  "generated": "2026-02-28",
+  "generated_by": "lean_target verification",
+  "summary": {
+    "total": 76,
+    "green": 76,
+    "yellow": 0,
+    "red": 0,
+    "green_description": "Lean code exists in project AND compiles",
+    "yellow_description": "lean_target verified via #check against Mathlib v4.27.0; bridge lemma not yet implemented in project",
+    "red_description": "Lean identifier uncertain or needs custom bridge implementation"
+  },
+  "entries": [
+    {
+      "v0_name": "bounded_above",
+      "lean_target": "BddAbove",
+      "mapping": "abbrev",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "bounded_below",
+      "lean_target": "BddBelow",
+      "mapping": "abbrev",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "bounded",
+      "lean_target": "Bornology.IsBounded",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true,
+      "bridge_lemma": "Analysis101.bounded_iff_isBounded"
+    },
+    {
+      "v0_name": "supremum",
+      "lean_target": "sSup",
+      "mapping": "abbrev",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "infimum",
+      "lean_target": "sInf",
+      "mapping": "abbrev",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "upper_bound",
+      "lean_target": "upperBounds",
+      "mapping": "abbrev",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "lower_bound",
+      "lean_target": "lowerBounds",
+      "mapping": "abbrev",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "is_lub",
+      "lean_target": "IsLUB",
+      "mapping": "abbrev",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "is_glb",
+      "lean_target": "IsGLB",
+      "mapping": "abbrev",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "maximum",
+      "lean_target": "IsGreatest",
+      "mapping": "abbrev",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "minimum",
+      "lean_target": "IsLeast",
+      "mapping": "abbrev",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "archimedean_nat",
+      "lean_target": "exists_nat_gt",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true,
+      "bridge_lemma": "Analysis101.archimedean_nat"
+    },
+    {
+      "v0_name": "density_rationals",
+      "lean_target": "exists_rat_btwn",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true,
+      "bridge_lemma": "Analysis101.density_rationals"
+    },
+    {
+      "v0_name": "sup_epsilon",
+      "lean_target": "IsLUB",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true,
+      "bridge_lemma": "Analysis101.sup_epsilon_iff",
+      "lean_target_verified": true,
+      "lean_target_type": "IsLUB (green via is_lub); bridge provides ε-characterization"
+    },
+    {
+      "v0_name": "tends_to",
+      "lean_target": "Filter.Tendsto",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true,
+      "bridge_lemma": "Analysis101.tends_to_iff_tendsto"
+    },
+    {
+      "v0_name": "convergent",
+      "lean_target": "Filter.Tendsto",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true,
+      "bridge_lemma": "Analysis101.convergent_iff_exists_tendsto"
+    },
+    {
+      "v0_name": "is_cauchy",
+      "lean_target": "CauchySeq",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true,
+      "bridge_lemma": "Analysis101.is_cauchy_iff_cauchySeq"
+    },
+    {
+      "v0_name": "bounded_sequence",
+      "lean_target": "Bornology.IsBounded",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true,
+      "bridge_lemma": "Analysis101.bounded_sequence_iff"
+    },
+    {
+      "v0_name": "monotone",
+      "lean_target": "Monotone",
+      "mapping": "abbrev",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "antitone",
+      "lean_target": "Antitone",
+      "mapping": "abbrev",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "summable",
+      "lean_target": "Summable",
+      "mapping": "abbrev",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "has_sum",
+      "lean_target": "HasSum",
+      "mapping": "abbrev",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "absolute_convergence",
+      "lean_target": "Summable",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true,
+      "bridge_lemma": "Analysis101.absolute_convergence_implies_summable"
+    },
+    {
+      "v0_name": "limit_unique",
+      "lean_target": "tendsto_nhds_unique",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true,
+      "bridge_lemma": "Analysis101.limit_unique",
+      "lean_target_verified": true,
+      "lean_target_type": "Tendsto f l (nhds a) → Tendsto f l (nhds b) → a = b"
+    },
+    {
+      "v0_name": "squeeze_theorem",
+      "lean_target": "tendsto_of_tendsto_of_tendsto_of_le_of_le",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true,
+      "bridge_lemma": "Analysis101.squeeze_theorem"
+    },
+    {
+      "v0_name": "monotone_convergence_seq",
+      "lean_target": "tendsto_atTop_ciSup",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true,
+      "bridge_lemma": "Analysis101.monotone_convergence_seq",
+      "lean_target_verified": true,
+      "lean_target_type": "Monotone f → BddAbove (Set.range f) → Tendsto f atTop (nhds (⨆ i, f i))"
+    },
+    {
+      "v0_name": "comparison_test",
+      "lean_target": "Summable.of_norm_bounded",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true,
+      "bridge_lemma": "Analysis101.comparison_test"
+    },
+    {
+      "v0_name": "geometric_series",
+      "lean_target": "summable_geometric_of_abs_lt_one",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true,
+      "bridge_lemma": "Analysis101.geometric_series"
+    },
+    {
+      "v0_name": "is_open",
+      "lean_target": "IsOpen",
+      "mapping": "abbrev",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "is_closed",
+      "lean_target": "IsClosed",
+      "mapping": "abbrev",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "interior",
+      "lean_target": "interior",
+      "mapping": "abbrev",
+      "status": "green",
+      "compile_verified": true,
+      "notes": "v0_name == lean_target; resolves via import Mathlib without abbrev"
+    },
+    {
+      "v0_name": "closure",
+      "lean_target": "closure",
+      "mapping": "abbrev",
+      "status": "green",
+      "compile_verified": true,
+      "notes": "v0_name == lean_target; resolves via import Mathlib without abbrev"
+    },
+    {
+      "v0_name": "limit_point",
+      "lean_target": "AccPt",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true,
+      "bridge_lemma": "Analysis101.limit_point_iff_mem_closure_diff"
+    },
+    {
+      "v0_name": "isolated_point",
+      "lean_target": "AccPt",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true,
+      "bridge_lemma": "Analysis101.isolated_point_iff"
+    },
+    {
+      "v0_name": "is_compact",
+      "lean_target": "IsCompact",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true,
+      "bridge_lemma": "Analysis101.is_compact_iff_IsCompact"
+    },
+    {
+      "v0_name": "is_connected",
+      "lean_target": "IsConnected",
+      "mapping": "abbrev",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "is_perfect",
+      "lean_target": "Perfect",
+      "mapping": "abbrev",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "dense",
+      "lean_target": "Dense",
+      "mapping": "abbrev",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "connected_iff_interval",
+      "lean_target": "isPreconnected_iff_ordConnected",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true,
+      "bridge_lemma": "Analysis101.connected_iff_interval"
+    },
+    {
+      "v0_name": "continuous_at",
+      "lean_target": "ContinuousAt",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true,
+      "bridge_lemma": "Analysis101.continuous_at_iff_ContinuousAt"
+    },
+    {
+      "v0_name": "continuous",
+      "lean_target": "Continuous",
+      "mapping": "abbrev",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "continuous_on",
+      "lean_target": "ContinuousOn",
+      "mapping": "abbrev",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "uniform_continuous_on",
+      "lean_target": "UniformContinuousOn",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true,
+      "bridge_lemma": "Analysis101.uniform_continuous_on_iff_UniformContinuousOn"
+    },
+    {
+      "v0_name": "functional_limit",
+      "lean_target": "Filter.Tendsto",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true,
+      "bridge_lemma": "Analysis101.functional_limit_iff_tendsto"
+    },
+    {
+      "v0_name": "sequential_continuity",
+      "lean_target": "ContinuousAt",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true,
+      "bridge_lemma": "Analysis101.sequential_continuity_iff"
+    },
+    {
+      "v0_name": "extreme_value_theorem",
+      "lean_target": "IsCompact.exists_isMinOn",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true,
+      "bridge_lemma": "Analysis101.extreme_value_min"
+    },
+    {
+      "v0_name": "intermediate_value_theorem",
+      "lean_target": "intermediate_value_Icc",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true,
+      "bridge_lemma": "Analysis101.intermediate_value_theorem",
+      "lean_target_verified": true,
+      "lean_target_type": "a ≤ b → ContinuousOn f (Icc a b) → Icc (f a) (f b) ⊆ f '' Icc a b"
+    },
+    {
+      "v0_name": "intermediate_value_theorem_symm",
+      "lean_target": "intermediate_value_Icc",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true,
+      "bridge_lemma": "Analysis101.intermediate_value_theorem_symm"
+    },
+    {
+      "v0_name": "heine_cantor",
+      "lean_target": "IsCompact.uniformContinuousOn_of_continuous",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true,
+      "bridge_lemma": "Analysis101.heine_cantor"
+    },
+    {
+      "v0_name": "compact_image",
+      "lean_target": "IsCompact.image",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true,
+      "bridge_lemma": "Analysis101.compact_image"
+    },
+    {
+      "v0_name": "continuous_composition",
+      "lean_target": "Continuous.comp",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true,
+      "bridge_lemma": "Analysis101.continuous_composition"
+    },
+    {
+      "v0_name": "has_deriv_at",
+      "lean_target": "HasDerivAt",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true,
+      "bridge_lemma": "Analysis101.has_deriv_at_iff_HasDerivAt"
+    },
+    {
+      "v0_name": "differentiable_at",
+      "lean_target": "DifferentiableAt",
+      "mapping": "abbrev",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "differentiable_on",
+      "lean_target": "DifferentiableOn",
+      "mapping": "abbrev",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "rolle",
+      "lean_target": "exists_hasDerivAt_eq_zero",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true,
+      "bridge_lemma": "Analysis101.rolle_exists_deriv_eq_zero"
+    },
+    {
+      "v0_name": "mean_value_theorem",
+      "lean_target": "exists_ratio_hasDerivAt_eq_ratio_slope",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true,
+      "bridge_lemma": "Analysis101.mean_value_theorem"
+    },
+    {
+      "v0_name": "interval_integral",
+      "lean_target": "intervalIntegral",
+      "mapping": "abbrev",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "interval_integrable",
+      "lean_target": "IntervalIntegrable",
+      "mapping": "abbrev",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "integral_symm",
+      "lean_target": "intervalIntegral.integral_symm",
+      "mapping": "abbrev",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "ftc1_deriv_integral",
+      "lean_target": "Continuous.deriv_integral",
+      "mapping": "abbrev",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "ftc2_integral_eq_sub",
+      "lean_target": "intervalIntegral.integral_eq_sub_of_hasDerivAt",
+      "mapping": "abbrev",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "ftc2_integral_deriv_eq_sub",
+      "lean_target": "intervalIntegral.integral_deriv_eq_sub",
+      "mapping": "abbrev",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "cauchy_convergent",
+      "lean_target": "CauchySeq.tendsto_limUnder",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "alt_sum",
+      "lean_target": "Filter.Tendsto.add",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "alt_product",
+      "lean_target": "Filter.Tendsto.mul",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "order_limit",
+      "lean_target": "le_of_tendsto_of_tendsto",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "differentiable_implies_continuous",
+      "lean_target": "HasDerivAt.continuousAt",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "one_over_n_tendsto_zero",
+      "lean_target": "tendsto_inv_atTop_zero",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "continuity_preserves_limits",
+      "lean_target": "ContinuousAt.tendsto",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "chain_rule",
+      "lean_target": "HasDerivAt.comp",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "darboux",
+      "lean_target": "exists_hasDerivWithinAt_eq_of_gt_of_lt",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "darboux_symm",
+      "lean_target": "exists_hasDerivWithinAt_eq_of_lt_of_gt",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "nested_interval",
+      "lean_target": "IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "bolzano_weierstrass",
+      "lean_target": "IsCompact.tendsto_subseq",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "extreme_value_max",
+      "lean_target": "IsCompact.exists_isMaxOn",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true
+    },
+    {
+      "v0_name": "extreme_value_min",
+      "lean_target": "IsCompact.exists_isMinOn",
+      "mapping": "bridge",
+      "status": "green",
+      "compile_verified": true
+    }
+  ]
+}

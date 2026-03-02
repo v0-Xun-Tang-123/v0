@@ -1,0 +1,253 @@
+/* v0 docs — spacing and typography modeled on docs.python.org
+   Sources: pydoctheme.css, basic.css (Sphinx default) */
+
+/* Body text: match Python docs line-height and readable sizing */
+body {
+    --font-size--normal: 100%;
+    --font-size--small: 87.5%;
+    --content-padding: 4em;
+}
+
+.article-container {
+    max-width: 800px;
+    line-height: 1.6;
+}
+
+/* Paragraphs: Python docs spacing (pydoctheme: line-height 1.6) */
+.article-container p,
+.article-container dd,
+.article-container li,
+.article-container blockquote {
+    text-align: left;
+    line-height: 1.6;
+}
+
+/* Headings: Python docs — margin: 0, padding: 0.3em 0 (pydoctheme) */
+.article-container h1 {
+    font-size: 1.75rem;
+    margin: 0;
+    padding: 0.3em 0;
+}
+
+.article-container h2 {
+    font-size: 1.375rem;
+    margin: 0;
+    padding: 0.3em 0;
+    margin-top: 1.5em;
+}
+
+.article-container h3 {
+    font-size: 1.125rem;
+    margin: 0;
+    padding: 0.3em 0;
+    margin-top: 1.2em;
+}
+
+.article-container h4,
+.article-container h5,
+.article-container h6 {
+    font-size: 1rem;
+    margin: 0;
+    padding: 0.3em 0;
+    margin-top: 1em;
+}
+
+/* Code: Python docs monospace stack and sizing */
+code, kbd, pre, samp {
+    font-family: Menlo, Consolas, Monaco, Liberation Mono, Lucida Console, monospace;
+}
+
+.article-container code {
+    font-size: 96.5%;
+}
+
+/* Pre blocks: pydoctheme line-height 120%, basic.css highlight margin 1em 0 */
+.article-container pre {
+    line-height: 1.2;
+    padding: 0.8em 1em;
+    border-radius: 3px;
+    font-size: 87.5%;
+}
+
+.article-container div[class*="highlight-"] {
+    margin: 1em 0;
+}
+
+.article-container div.highlight pre {
+    margin: 0;
+}
+
+/* Links: Python docs blue (pydoctheme) */
+body {
+    --color-link: #0072aa;
+    --color-link--hover: #00b0e4;
+    --color-link--visited: #6363bb;
+    --color-link-underline: currentColor;
+    --color-link-underline--hover: currentColor;
+}
+
+/* Tables: basic.css table.docutils spacing */
+.article-container table {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border-collapse: collapse;
+}
+
+.article-container table td,
+.article-container table th {
+    padding: 1px 8px 1px 5px;
+    border-bottom: 1px solid #aaa;
+}
+
+.article-container th {
+    text-align: left;
+    padding-right: 5px;
+}
+
+/* Definition lists: basic.css */
+.article-container dl {
+    margin-bottom: 15px;
+}
+
+.article-container dd {
+    margin-top: 3px;
+    margin-bottom: 10px;
+    margin-left: 30px;
+}
+
+.article-container dd > :first-child {
+    margin-top: 0;
+}
+
+.article-container dd ul,
+.article-container dd table {
+    margin-bottom: 10px;
+}
+
+/* Field lists: basic.css grid layout */
+.article-container dl.field-list {
+    display: grid;
+    grid-template-columns: fit-content(30%) auto;
+}
+
+.article-container dl.field-list > dt {
+    font-weight: bold;
+    padding-left: 0.5em;
+    padding-right: 5px;
+}
+
+.article-container dl.field-list > dd {
+    padding-left: 0.5em;
+    margin: 0;
+}
+
+/* Admonitions: basic.css */
+.article-container .admonition {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding: 7px;
+}
+
+.article-container .admonition p.admonition-title {
+    margin: 0 10px 5px 0;
+    font-weight: bold;
+}
+
+/* Lists: basic.css first/last child resets */
+.article-container :not(li) > ol > li:first-child > :first-child,
+.article-container :not(li) > ul > li:first-child > :first-child {
+    margin-top: 0;
+}
+
+.article-container :not(li) > ol > li:last-child > :last-child,
+.article-container :not(li) > ul > li:last-child > :last-child {
+    margin-bottom: 0;
+}
+
+.article-container ol.simple p,
+.article-container ul.simple p {
+    margin-bottom: 0;
+}
+
+/* Topics and sidebars: basic.css */
+.article-container .topic,
+.article-container aside.topic {
+    border: 1px solid #ccc;
+    padding: 7px;
+    margin: 10px 0;
+}
+
+/* Figures: basic.css */
+.article-container figure {
+    margin: 0.5em;
+    padding: 0.5em;
+}
+
+.article-container figcaption {
+    padding: 0.3em;
+}
+
+/* Footnotes: basic.css */
+.article-container aside.footnote > p {
+    margin-left: 2em;
+}
+
+.article-container aside.footnote > span:last-of-type {
+    padding-right: 0.5em;
+}
+
+/* Rubric: basic.css */
+.article-container p.rubric {
+    margin-top: 30px;
+    font-weight: bold;
+}
+
+/* Line blocks: basic.css */
+.article-container .line-block {
+    display: block;
+    margin-top: 1em;
+    margin-bottom: 1em;
+}
+
+.article-container .line-block .line-block {
+    margin-top: 0;
+    margin-bottom: 0;
+    margin-left: 1.5em;
+}
+
+/* Version directives: pydoctheme */
+.article-container div.versionadded,
+.article-container div.versionchanged,
+.article-container div.deprecated {
+    padding: 0 1rem;
+}
+
+/* Mobile: match Python docs mobile sizing (pydoctheme breakpoints) */
+@media (max-width: 1024px) {
+    .article-container {
+        font-size: 0.875rem;
+    }
+
+    .article-container h1 {
+        font-size: 1.625rem;
+    }
+
+    .article-container h2 {
+        font-size: 1.25rem;
+    }
+
+    .article-container h3,
+    .article-container h4,
+    .article-container h5 {
+        font-size: 1rem;
+    }
+
+    .article-container ul {
+        padding-inline-start: 1rem;
+    }
+
+    .article-container blockquote {
+        margin-inline-start: 1rem;
+        margin-inline-end: 0;
+    }
+}

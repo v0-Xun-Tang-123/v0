@@ -1,0 +1,2 @@
+-- Placeholder for v0 emitted files in this directory.
+-- Root module moved to lean/V0.lean for standard Lake layout.

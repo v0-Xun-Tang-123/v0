@@ -1,0 +1,19 @@
+{
+  "$comment": "Schema for v0 gap reports. Used by test_gap_checkpoints.py.",
+  "gap_required_fields": ["gap_id", "step_id", "goal", "source_span"],
+  "top_level_required": ["file", "gaps", "sorry_count", "gap_count"],
+  "example": {
+    "file": "tests/gap_corpus/example.v0",
+    "sorry_count": 2,
+    "gap_count": 2,
+    "gaps": [
+      {
+        "gap_id": "gap_1",
+        "step_id": "step_3",
+        "goal": "⊢ P → Q",
+        "context": ["P : Prop", "Q : Prop", "h : P ∧ Q"],
+        "source_span": {"line": 5, "col": 4, "end_line": 5, "end_col": 7}
+      }
+    ]
+  }
+}
