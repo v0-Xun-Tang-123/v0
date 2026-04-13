@@ -18,7 +18,7 @@ dev = [
     "pytest-cov>=4.0,<8",
     "hypothesis>=6.0,<7",
     "mypy>=1.0,<2",
-    "types-PyYAML>=6.0",
+    "types-PyYAML>=6.0.12.20250915",
     "ruff>=0.9,<1",
     "pytest-timeout>=2.0,<3",
 ]
